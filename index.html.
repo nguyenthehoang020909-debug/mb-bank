@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MB Bank Pro</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --mb-blue: #003399; --mb-gold: #f0c419; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background: #f4f7fa; user-select: none; }
+        .page { display: none; height: 100vh; width: 100vw; position: absolute; }
+        .active { display: block; }
+        #login-page { background: linear-gradient(135deg, #001a4d 0%, #003399 100%); color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+        .login-box { background: rgba(255,255,255,0.1); width: 85%; margin: 0 auto; padding: 30px 20px; border-radius: 20px; backdrop-filter: blur(10px); }
+        .header-home { background: var(--mb-blue); color: white; padding: 40px 20px 60px; border-radius: 0 0 30px 30px; }
+        .card-balance { background: white; width: 90%; margin: -40px auto 20px; border-radius: 20px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); box-sizing: border-box; }
+        .btn-main { background: var(--mb-blue); color: white; border: none; width: 90%; padding: 16px; border-radius: 30px; font-weight: bold; margin: 20px auto; display: block; }
+    </style>
+</head>
+<body>
+    <div id="login-page" class="page active">
+        <h1 onclick="buffMoney()" style="letter-spacing: 3px;">MB <span style="font-weight: 100; color: var(--mb-gold);">PRIORITY</span></h1>
+        <div class="login-box">
+            <h2 style="margin: 5px 0 25px;">NGUYEN THANH VINH</h2>
+            <button class="btn-main" style="background: #71c9f8; color: var(--mb-blue); width: 100%;" onclick="showPage('home-page')">ĐĂNG NHẬP</button>
+        </div>
+    </div>
+    <div id="home-page" class="page">
+        <div class="header-home"><b>MB BANK</b></div>
+        <div class="card-balance">
+            <p style="color: #888; font-size: 12px;">Số dư khả dụng</p>
+            <h2 id="main-balance" style="color: var(--mb-blue); margin: 0;">87,888,736 VND</h2>
+        </div>
+        <button class="btn-main" onclick="confirmTransfer()">CHUYỂN TIỀN NHANH</button>
+    </div>
+    <script>
+        let tg = window.Telegram.WebApp;
+        let balance = 87888736;
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+        function confirmTransfer() {
+            balance -= 100000;
+            tg.sendData(`➖ Số tiền: -100,000 VND\n💰 SD cuối: ${balance.toLocaleString()} VND`);
+            tg.close();
+        }
+    </script>
+</body>
+</html>
